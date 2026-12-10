@@ -12,7 +12,9 @@ module alu (
 
     assign and_res = op1 & op2;
     assign or_res = op1 | op2;
-    
+	assign sll_res = op1 << op2;
+   	assign srl_res = op1 >> op2;
+
     assign op2_processed = (control[0] ? ~op2 : op2);
     assign {carry_bit, sum} = op1 + op2_processed + control[0];
     
@@ -34,6 +36,8 @@ module alu (
             3'b010: res = and_res;
             3'b011: res = or_res;
             3'b101: res = 32'(flags[3] ^ sum[31]); // hilarious syntax for zero extension
+			3'b110: res = sll_res;
+			3'b111: res = srl_res;
             default: res = 32'b0; // not recognized operation
 
         endcase
