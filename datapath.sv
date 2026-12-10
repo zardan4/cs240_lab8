@@ -6,7 +6,8 @@ module datapath(
 	input logic [1:0] ImmSrc,
 	input logic [2:0] ALUControl,
 	output logic Zero,
-	output logic Less,
+	output logic Sign,
+	output logic Overflow,
 	output logic [31:0] PC,
 	input logic [31:0] Instr,
 	output logic [31:0] ALUResult, WriteData,
@@ -33,7 +34,8 @@ module datapath(
 	alu alu(SrcA, SrcB, ALUControl, ALUResult, flags);
 	
 	assign Zero = flags[0];
-	assign Less = flags[3] ^ flags[1];
+	assign Sign = flags[1];
+	assign Overflow = flags[3];
 
 	mux3 #(32) resultmux(ALUResult, ReadData, PCPlus4, ResultSrc, Result);
 endmodule

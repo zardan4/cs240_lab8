@@ -3,7 +3,8 @@ module controlunit (
 	input logic [2:0] funct3,
 	input logic funct7b5,
 	input logic Zero,
-	input logic Less,
+	input logic Sign,
+	input logic Overflow,
 	output logic [1:0] ResultSrc,
 	output logic MemWrite,
 	output logic PCSrc, ALUSrc,
@@ -22,7 +23,7 @@ module controlunit (
 		case (funct3)
 			3'b00: BranchConditionMet = Zero; // beq
 			3'b001: BranchConditionMet = !Zero; // bne 
-			3'b100: BranchConditionMet = Less; // blt
+			3'b100: BranchConditionMet =  Overflow ^ Sign; // blt
 			default: BranchConditionMet = 0;
 		endcase
 	end
