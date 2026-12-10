@@ -19,7 +19,7 @@ module multiplication_testbench();
     end
 
     initial begin
-        #10000;
+        #30000; // Allow time for five full-width products.
         $fatal(1, "FAIL: Program did not reach the final instruction");
     end
 

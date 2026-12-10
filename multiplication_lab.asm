@@ -6,8 +6,8 @@
 .eqv ARRAY_C_ADDR, 40
 
 .data
-array_a: .word 12, -25, -40, 12345, 2147483647
-array_b: .word 15, 8, -50, 0, 2147483647
+array_a: .word -128, 0, 2147483647, -2147483648, 67
+array_b: .word -2, 250, 2147483647, -2147483648, -10
 array_c: .space 40
 
 .text
