@@ -5,7 +5,7 @@ module imem(
 	logic [31:0] RAM[63:0];
 	
 	initial
-		$readmemh("riscvtest.txt",RAM);
+		$readmemh("text.hex", RAM, 0, 63);
 	
 	assign rd = RAM[a[31:2]]; // word aligned
 endmodule
