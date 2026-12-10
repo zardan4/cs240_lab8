@@ -3,6 +3,7 @@ module controlunit (
 	input logic [2:0] funct3,
 	input logic funct7b5,
 	input logic Zero,
+	input logic Less,
 	output logic [1:0] ResultSrc,
 	output logic MemWrite,
 	output logic PCSrc, ALUSrc,
@@ -12,10 +13,20 @@ module controlunit (
 );
 	logic [1:0] ALUOp;
 	logic Branch;
+	logic BranchConditionMet;
 
 	maindec md(op, ResultSrc, MemWrite, Branch,	ALUSrc, RegWrite, Jump, ImmSrc, ALUOp);
 	aludec ad(op[5], funct3, funct7b5, ALUOp, ALUControl);
-	
-	assign PCSrc = Branch & Zero | Jump;
+
+	always_comb begin
+		case (funct3)
+			3'b00: BranchConditionMet = Zero; // beq
+			3'b001: BranchConditionMet = !Zero; // bne 
+			3'b100: BranchConditionMet = Less; // blt
+			default: BranchConditionMet = 0;
+		endcase
+	end
+
+	assign PCSrc = Branch & BranchConditionMet | Jump;
 
 endmodule

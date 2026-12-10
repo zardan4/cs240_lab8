@@ -6,6 +6,7 @@ module datapath(
 	input logic [1:0] ImmSrc,
 	input logic [2:0] ALUControl,
 	output logic Zero,
+	output logic Less,
 	output logic [31:0] PC,
 	input logic [31:0] Instr,
 	output logic [31:0] ALUResult, WriteData,
@@ -15,6 +16,7 @@ module datapath(
 	logic [31:0] ImmExt;
 	logic [31:0] SrcA, SrcB;
 	logic [31:0] Result;
+	logic [3:0] flags;
 	
 	// next PC logic
 	flopr #(32) pcreg(clk, reset, PCNext, PC);
@@ -28,6 +30,10 @@ module datapath(
 	
 	// ALU logic
 	mux2 #(32) srcbmux(WriteData, ImmExt, ALUSrc, SrcB);
-	alu alu(SrcA, SrcB, ALUControl, ALUResult, Zero);
+	alu alu(SrcA, SrcB, ALUControl, ALUResult, flags);
+	
+	assign Zero = flags[0];
+	assign Less = flags[3] ^ flags[1];
+
 	mux3 #(32) resultmux(ALUResult, ReadData, PCPlus4, ResultSrc, Result);
 endmodule
