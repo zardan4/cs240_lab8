@@ -6,14 +6,16 @@ module alu (
 );
     logic [31:0] and_res;
     logic [31:0] or_res;
-    logic [31:0] op2_processed;
+    logic [31:0] sll_res;
+    logic [31:0] srl_res;
+	logic [31:0] op2_processed;
     logic [31:0] sum;
     logic carry_bit;
 
     assign and_res = op1 & op2;
     assign or_res = op1 | op2;
-	assign sll_res = op1 << op2;
-   	assign srl_res = op1 >> op2;
+	assign sll_res = op1 << op2[4:0];
+   	assign srl_res = op1 >> op2[4:0];
 
     assign op2_processed = (control[0] ? ~op2 : op2);
     assign {carry_bit, sum} = op1 + op2_processed + control[0];
